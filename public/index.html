@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f6">
+  <meta name="description" content="One sorry teddy. Three very important questions.">
+  <title>A Little Sorry ♡</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./teddy-scene.js" defer></script>
+  <script src="./questions.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header shell">
+    <a class="brand" href="#top"><span aria-hidden="true" class="brand-icon">♥</span> A Little Sorry</a>
+    <a class="header-link" href="#check-in">The quiz <span aria-hidden="true">↘</span></a>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">I’m <em>sorry.</em> <span aria-hidden="true" class="title-heart">♡</span></h1>
+        <p class="hero-message">I was a little annoying. Okay, a lot.</p>
+      </div>
+      <div class="teddy-stage">
+        <div class="teddy-halo"></div>
+        <img src="./teddy.webp" width="550" height="480" alt="A cinnamon-brown teddy bear holding a little love letter">
+        <p id="teddy-line" class="sticker" role="status">Sorry I annoyed you! ♡</p>
+        <div class="heart-burst" aria-hidden="true"><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+      </div>
+      <div class="hero-actions">
+        <a class="button primary" href="#check-in">Quiz me <span aria-hidden="true">↓</span></a>
+        <button class="button secondary" type="button" id="poke-button"><span aria-hidden="true">♥</span> Poke the teddy</button>
+      </div>
+    </section>
+
+    <section id="check-in" class="card check-in" aria-labelledby="check-in-title">
+      <h2 id="check-in-title">Very serious quiz</h2>
+      <form id="check-in-form" data-endpoint="">
+        <div id="question-view">
+          <div class="progress-row">
+            <p id="progress-label">Question 1 of 3</p>
+            <progress id="progress" value="1" max="3" aria-label="Question progress"></progress>
+          </div>
+          <fieldset>
+            <legend id="question" tabindex="-1">Am I still cute when I’m annoying?</legend>
+            <div class="options">
+              <button type="button" class="button secondary" data-choice="Yes">Yes</button>
+              <button type="button" class="button secondary" data-choice="No">No</button>
+            </div>
+          </fieldset>
+        </div>
+        <div id="review-view" hidden>
+          <h3 id="review-heading" tabindex="-1">Your answers</h3>
+          <dl id="answers"></dl>
+          <label for="note">A little comeback <small>(optional)</small></label>
+          <textarea id="note" rows="3" maxlength="1000" placeholder="Roast me gently…"></textarea>
+          <p class="form-note">Your reply goes to the person who sent you this page.</p>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="back" class="button secondary" hidden>← Back</button>
+          <button type="submit" id="send-reply" class="button primary" hidden>Send my reply</button>
+        </div>
+        <p id="form-status" role="status" hidden></p>
+      </form>
+      <div id="thank-you" hidden>
+        <h3 tabindex="-1" id="thanks-heading">Your reply was sent ♡</h3>
+        <figure class="send-off-teddy">
+          <img src="./teddy-happy.webp" width="550" height="480" alt="A smiling teddy holding a love letter">
+          <figcaption>This stupid Chouhan will keep these in consideration, my lady. <span aria-hidden="true">♡</span></figcaption>
+        </figure>
+      </div>
+      <noscript><p>Enable JavaScript to answer the check-in questions.</p></noscript>
+    </section>
+  </main>
+  <dialog id="reaction-scene" aria-label="Teddy reaction">
+    <canvas id="reaction-canvas" aria-hidden="true"></canvas>
+    <div id="teddy-reaction" class="teddy-reaction" hidden>
+      <div class="reaction-art" aria-hidden="true">
+        <img class="reaction-idle" src="./teddy.webp" width="550" height="480" alt="">
+        <div class="reaction-bear reaction-bear-left">
+          <img src="./teddy.webp" width="550" height="480" alt="">
+          <img class="expression happy" src="./teddy-happy.webp" width="550" height="480" alt="">
+          <img class="expression surprised" src="./teddy-surprised.webp" width="550" height="480" alt="">
+          <span class="reaction-paw"></span>
+        </div>
+        <div class="reaction-bear reaction-bear-right">
+          <img src="./teddy-happy.webp" width="550" height="480" alt="">
+          <img class="expression grumpy" src="./teddy-grumpy.webp" width="550" height="480" alt="">
+          <span class="reaction-bow"></span>
+          <span class="reaction-foot"></span>
+          <span class="reaction-paw"></span>
+        </div>
+        <span class="reaction-effect" id="reaction-effect"></span>
+      </div>
+    </div>
+    <p id="reaction-message" role="status"></p>
+    <button id="skip-reaction" class="button secondary" type="button">Skip <span aria-hidden="true">→</span></button>
+  </dialog>
+</body>
+</html>

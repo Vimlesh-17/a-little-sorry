@@ -1,0 +1,11 @@
+name = "a-little-sorry-replies"
+main = "worker.mjs"
+compatibility_date = "2026-12-15"
+
+[vars]
+SITE_ORIGIN = "https://vimlesh-17.github.io"
+
+[[d1_databases]]
+binding = "REPLIES"
+database_name = "a-little-sorry-replies"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

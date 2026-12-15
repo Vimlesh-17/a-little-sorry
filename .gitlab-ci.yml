@@ -1,0 +1,16 @@
+deploy-pages:
+  image: alpine:3.22
+  stage: deploy
+  script:
+    - test -s public/index.html
+    - test -s public/styles.css
+    - test -s public/app.js
+    - test -s public/questions.js
+    - test -s public/teddy-scene.js
+    - test -s public/teddy.webp
+    - test -s public/teddy-happy.webp
+    - test -s public/teddy-surprised.webp
+    - test -s public/teddy-grumpy.webp
+  pages: true
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
